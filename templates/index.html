@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Soal Jawab Pendidikan Malaysia</title>
+
+    <!-- Link to external CSS file for modern styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Main container for centering and styling -->
+    <div class="container">
+        
+        <!-- Page header with title and description -->
+        <header>
+            <h1>Sistem Soal Jawab Pendidikan Malaysia</h1>
+            <p>Tanya apa-apa tentang sistem pendidikan di Malaysia.</p>
+        </header>
+
+        <main>
+            <!-- Question input form -->
+            <!-- onsubmit calls JavaScript function to show loader -->
+            <form action="/ask" method="post" onsubmit="showLoader()">
+                <input type="text" id="question" name="question" placeholder="Contoh: Apakah dasar pendidikan kebangsaan?" required>
+                <button type="submit">Hantar</button>
+            </form>
+
+            <!-- Spinner and message shown during answer generation -->
+            <div id="loading" style="display:none;">
+                <div class="spinner"></div>
+                <p>Menjana jawapan...</p>
+            </div>
+
+            <!-- Output box: only shown when 'answer' is passed from Flask -->
+            {% if answer %}
+            <div class="result-box">
+                <h3>Soalan:</h3>
+                <p><em>{{ question }}</em></p>
+                <hr>
+                <h4>Jawapan:</h4>
+                <p>{{ answer.original }}</p>
+            </div>
+            {% endif %}
+        </main>
+
+        <!-- Footer with project information -->
+        <footer>
+            <p>&copy; 2025 Projek TNL6323 - Natural Language Processing</p>
+        </footer>
+    </div>
+
+    <!-- Link to external JS file for form interactivity -->
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

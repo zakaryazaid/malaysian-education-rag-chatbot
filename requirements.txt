@@ -1,0 +1,16 @@
+# Web Application Framework
+Flask
+
+# Core AI and Haystack Libraries
+haystack-ai
+sentence-transformers
+transformers
+torch
+huggingface_hub
+
+# Data Processing and File Reading
+pandas
+openpyxl
+
+# Natural Language Toolkit
+nltk
